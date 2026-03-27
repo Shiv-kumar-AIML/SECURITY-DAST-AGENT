@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual Environment
+.venv/
+venv/
+env/
+.env
+/home/user171125/Documents/SECURITY/DAST-Agent/.env
+
+# Environment
+.env
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Scan artifacts
+reports/
+workspace/
+.scan_cache/
+
+# OS
+.DS_Store
+Thumbs.db

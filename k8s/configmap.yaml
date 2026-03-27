@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: dast-config
+  namespace: dast-agent
+data:
+  LLM_PROVIDER: "ollama"
+  OLLAMA_HOST: "http://ollama:11434"
+  DATABASE_URL: "postgresql://dast:dast@postgres:5432/dast_agent"
+  CELERY_BROKER_URL: "redis://redis:6379/0"
+  CELERY_RESULT_BACKEND: "redis://redis:6379/1"
+  REDIS_URL: "redis://redis:6379/2"
+  LOG_LEVEL: "INFO"

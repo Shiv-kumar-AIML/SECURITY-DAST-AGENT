@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dast-worker
+  namespace: dast-agent
+  labels:
+    app: dast-worker
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: dast-worker
+  template:
+    metadata:
+      labels:
+        app: dast-worker
+    spec:
+      containers:
+        - name: worker
+          image: dast-agent-worker:latest
+          imagePullPolicy: IfNotPresent
+          command: ["celery", "-A", "orchestration.celery_app:celery_app", "worker", "--loglevel=info", "--concurrency=2"]
+          envFrom:
+            - configMapRef:
+                name: dast-config
+            - secretRef:
+                name: dast-secrets
+          resources:
+            requests:
+              memory: "512Mi"
+              cpu: "500m"
+            limits:
+              memory: "2Gi"
+              cpu: "1000m"
+          livenessProbe:
+            exec:
+              command:
+                - celery
+                - -A
+                - orchestration.celery_app:celery_app
+                - inspect
+                - ping
+            initialDelaySeconds: 30
+            periodSeconds: 60

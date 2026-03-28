@@ -9,10 +9,6 @@ description = "Production-Grade Multi-Agent DAST Security Testing System"
 readme = "README.md"
 license = {text = "Apache-2.0"}
 requires-python = ">=3.10"
-authors = [railway.app/SAST
-
-    {name = "Shiv Kumar", email = "shivkumar@mindroots.dev"},
-]
 keywords = ["security", "dast", "vulnerability", "scanner", "ai", "llm", "pentest", "multi-agent"]
 classifiers = [
     "Development Status :: 4 - Beta",

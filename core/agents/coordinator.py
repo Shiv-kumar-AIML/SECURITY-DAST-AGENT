@@ -779,7 +779,7 @@ class DASTCoordinator(BaseAgent):
             # Build context for LLM
             endpoints_summary = []
             for ep in (self.recon.unified_schema.endpoints if self.recon.unified_schema else [])[:20]:
-                ep_source = getattr(ep, 'source', None) or ', '.join(getattr(ep, 'sources', []) or [])
+                ep_source = ', '.join(ep.sources) if hasattr(ep, 'sources') and ep.sources else ''
                 endpoints_summary.append({
                     "url": ep.url, "method": ep.method,
                     "params": [p.get("name", "") for p in ep.parameters] if ep.parameters else [],
